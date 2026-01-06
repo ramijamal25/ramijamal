@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shawerma Restaurant | The Best Shawarma</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #f39c12; /* Fire Orange from flames */
+            --accent: #c0392b;  /* Red from 'New Face' text */
+            --bg-body: #121212; /* Dark background to match logo */
+            --bg-card: #1e1e1e; /* Slightly lighter dark for cards */
+            --text-main: #ecf0f1;
+            --text-muted: #bdc3c7;
+            --shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Navigation */
+        header {
+            background: #000000; /* Pure black header */
+            padding: 0.5rem 2rem;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(243, 156, 18, 0.2); /* Orange glow */
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            height: 60px; /* Adjust size based on preference */
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: none; /* Hidden on mobile if logo is present */
+        }
+        
+        @media(min-width: 600px) {
+            .brand-name { display: block; }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            text-shadow: 0 0 5px rgba(243, 156, 18, 0.5);
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        /* Sections */
+        section {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s;
+        }
+
+        section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Hero */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1561758033-d8f19662cb23?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); 
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #333;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 1rem; 
+            color: var(--primary);
+            text-shadow: 2px 2px 4px #000;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--accent), var(--primary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-transform: uppercase;
+        }
+        .btn:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #333;
+            transition: transform 0.2s;
+        }
+
+        .card:hover { 
+            transform: translateY(-5px); 
+            border-color: var(--primary);
+        }
+
+        .card-img {
+            height: 180px;
+            background-color: #2c2c2c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .card-body { padding: 1.5rem; }
+        .card-title { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--primary); }
+        .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-weight: bold; color: white; font-size: 1.2rem; }
+
+        /* Cart Page */
+        .cart-container {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid #333;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .empty-msg { text-align: center; color: var(--text-muted); margin: 2rem 0; }
+        
+        .delete-btn {
+            background: transparent;
+            color: #777;
+            border: 1px solid #555;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .delete-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo-container" onclick="showPage('home')">
+            <span class="brand-text-fallback" style="color:var(--primary); font-weight:bold; font-size:1.5rem;">SHAWERMA RESTAURANT</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')" id="nav-home">Home</a></li>
+                <li><a onclick="showPage('menu')" id="nav-menu">Menu</a></li>
+                <li><a onclick="showPage('cart')" id="nav-cart">Cart <span class="cart-count" id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div class="hero">
+            <h1>Fire Up Your Tastebuds</h1>
+            <p>Authentic Charcoal Grilled Shawarma & Doner</p>
+            <br>
+            <button class="btn" onclick="showPage('menu')">View Full Menu</button>
+        </div>
+        
+        <div style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div style="background: var(--bg-card); padding: 2rem; border-radius: 12px; text-align: center;">
+                <h3 style="color: var(--primary)">🔥 Charcoal Grilled</h3>
+                <p style="color: #999; margin-top: 0.5rem;">Cooked over real open flames for that smoky perfection.</p>
+            </div>
+            <div style="background: var(--bg-card); padding: 2rem; border-radius: 12px; text-align: center;">
+                <h3 style="color: var(--primary)">🥩 Premium Cuts</h3>
+                <p style="color: #999; margin-top: 0.5rem;">We use only the finest, fresh meats daily.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 style="margin-bottom: 1.5rem; text-align: center; color: var(--primary);">Our Specialties</h2>
+        <div class="menu-grid" id="menu-container">
+            <!-- Items injected via JS -->
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart">
+        <h2 style="color: white; margin-bottom: 1rem;">Your Order</h2>
+        <div class="cart-container">
+            <div id="cart-items">
+                <!-- Cart items injected via JS -->
+            </div>
+            
+            <div class="cart-total">
+                Total: $<span id="total-price">0.00</span>
+            </div>
+            <div style="text-align: right; margin-top: 1rem;">
+                <button class="btn" onclick="checkout()">Place Order</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 New Face Restaurant. Authentic Taste.<br>
+        <small>Powered by fire.</small>
+    </footer>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        // 1. Data Source (The Menu - Updated for Shawarma Theme)
+        const products = [
+            { id: 1, name: "New Face Special", price: 15.99, desc: "Mixed meat platter with hummus and salad.", img: "🥩" },
+            { id: 2, name: "Classic Doner", price: 11.50, desc: "Traditional beef doner in fresh pita bread.", img: "🥙" },
+            { id: 3, name: "Chicken Shawarma", price: 10.99, desc: "Garlic sauce, pickles, and flame-grilled chicken.", img: "🌯" },
+            { id: 4, name: "Spicy Kebab", price: 13.50, desc: "Minced lamb skewer with chili spices.", img: "🍢" },
+            { id: 5, name: "Loaded Fries", price: 7.99, desc: "Fries topped with cheese and doner meat.", img: "🍟" },
+            { id: 6, name: "Pistachio Baklava", price: 5.50, desc: "Sweet flaky pastry with nuts and honey.", img: "🍯" },
+        ];
+
+        // 2. State Management
+        let cart = [];
+
+        // 3. Navigation Function
+        function showPage(pageId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(nav => nav.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            
+            const navId = 'nav-' + pageId;
+            if(document.getElementById(navId)) {
+                document.getElementById(navId).classList.add('active');
+            }
+        }
+
+        // 4. Render Menu
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = products.map(product => `
+                <div class="card">
+                    <div class="card-img">${product.img}</div>
+                    <div class="card-body">
+                        <div class="card-title">${product.name}</div>
+                        <div class="card-desc">${product.desc}</div>
+                        <div class="card-footer">
+                            <span class="price">$${product.price.toFixed(2)}</span>
+                            <button class="btn" onclick="addToCart(${product.id})" style="padding: 5px 15px; font-size: 0.9rem;">ADD</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 5. Cart Logic
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            // Optional: Simple visual feedback animation could go here
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Update Badge
+            document.getElementById('cart-count').innerText = cart.length;
+
+            // Update Cart Page HTML
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('total-price');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="empty-msg">Select items from the menu to start your order.</div>';
+                totalEl.innerText = '0.00';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <strong style="color: white;">${item.name}</strong><br>
+                            <small style="color: #999;">$${item.price.toFixed(2)}</small>
+                        </div>
+                        <button class="delete-btn" onclick="removeFromCart(${index})">✕</button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.innerText = total.toFixed(2);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            alert(`Order received!\nTotal: $${document.getElementById('total-price').innerText}\n\nThe kitchen is firing up the grill for you!`);
+            cart = [];
+            updateCartUI();
+            showPage('home');
+        }
+
+        // Initialize
+        renderMenu();
+    </script>
+</body>
+</html>
